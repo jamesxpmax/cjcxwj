@@ -19,15 +19,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - run: npm ci
-      - run: npm run build --if-present
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 构建
+        run: |
+          chmod +x ./scripts/build.sh || true
+          chmod +x ./scripts/*.sh || true
+          npm run build
+
+      - name: 整理产物
+        run: |
+          mkdir -p _site
+          if [ -d dist ]; then cp -r dist/. _site/; fi
+          if [ -d client/dist ]; then cp -r client/dist/. _site/; fi
+          if [ -z "$(ls -A _site)" ]; then echo "没有找到构建产物"; exit 1; fi
+          echo "产物文件数: $(find _site -type f | wc -l)"
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
+
   deploy:
     needs: build
     runs-on: ubuntu-latest

@@ -1,0 +1,28 @@
+import { bannerImages } from '@lark-apaas/client-toolkit';
+
+export const {
+  techBannerImg1,
+  techBannerImg2,
+  techBannerImg3,
+  techBannerImg4,
+  techBannerImg5,
+  techBannerImg6,
+  techBannerImg7,
+  techBannerImg8,
+  professionalBannerImg1,
+  professionalBannerImg2,
+  professionalBannerImg3,
+  professionalBannerImg4,
+  professionalBannerImg5,
+  professionalBannerImg6,
+  professionalBannerImg7,
+  professionalBannerImg8,
+  minimalismBannerImg1,
+  minimalismBannerImg2,
+  minimalismBannerImg3,
+  minimalismBannerImg4,
+  minimalismBannerImg5,
+  minimalismBannerImg6,
+  minimalismBannerImg7,
+  minimalismBannerImg8,
+} = bannerImages;
